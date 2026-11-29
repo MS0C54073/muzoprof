@@ -139,6 +139,8 @@ export const projects: Project[] = [
         title: 'ai-chatBot using AI SDK by Vercel',
         link: 'https://github.com/MS0C54073/ai-chatBot_muzoGPT',
         category: 'AI/ML',
+        description:
+            'A ChatGPT-style chat app with conversation threads saved in SQLite, streaming responses, file uploads for context, and spreadsheet tools that read and edit Excel cells with confirmation before changes.',
         featured: true,
         techStack: ['Next.js', 'Vercel AI SDK', 'TypeScript'],
     },
@@ -182,70 +184,100 @@ export const projects: Project[] = [
         title: 'Machine Learning Disease Predictor',
         link: 'https://github.com/MS0C54073/MLDiseasepredictor',
         category: 'AI/ML',
+        description:
+            'A Flask web app that estimates the risk of seven conditions. Logistic regression models assess clinical data for breast cancer, diabetes, heart, liver and kidney disease, and CNNs detect malaria and pneumonia from images. For educational use only.',
     },
     {
         title: 'Spiking Neural Network (SNN) with PyTorch',
         link: 'https://github.com/MS0C54073/Spiking-Neural-Network-SNN-with-PyTorch',
         category: 'AI/ML',
+        description:
+            'A spiking neural network built from scratch in PyTorch, exploring how neurons accumulate input, decay over time and fire past a threshold, trained with backpropagation in a Jupyter notebook.',
     },
     {
         title: 'AI CV Generator & Resume Parser',
         link: 'https://github.com/MS0C54073/Cv_Generator/tree/master/resume',
         category: 'AI/ML',
+        description:
+            'A Django web app for publishing an online résumé and portfolio, with a profile and skill ratings, certificates, testimonials, blog posts, CV upload and a contact form.',
     },
     {
         title: 'Detecting Fake News with Python',
         link: 'https://github.com/MS0C54073/Detecting-Fake-News',
         category: 'AI/ML',
+        description:
+            'A Python model that classifies political news as real or fake using TF-IDF text features and a Passive Aggressive classifier, reaching 92.8% accuracy.',
     },
     {
         title: 'Spotify Recommendation Model (ML)',
         link: 'https://github.com/MS0C54073/Spotify-Recommendation-model',
         category: 'AI/ML',
+        description:
+            'A music recommendation system built in Python with machine learning on a Spotify dataset, developed in a Jupyter notebook.',
     },
     {
         title: 'Personal/Portfolio Website',
         link: 'https://github.com/MS0C54073/muzoprof',
         demo: 'https://tinyurl.com/muzoslim',
+        description:
+            'This website, a bilingual (English/Russian) portfolio built with Next.js and Firebase, featuring a PDF CV generator, an IT service cost calculator, AI career tools and a blog.',
         featured: true,
         techStack: ['Next.js', 'TypeScript', 'Tailwind CSS'],
     },
     {
         title: 'AquaView Water Quality Monitoring System',
         link: 'https://github.com/MS0C54073/AquaAnalys',
+        description:
+            'A real-time dashboard for aquaculture water quality that tracks temperature, pH, turbidity, dissolved oxygen, lead and copper from a simulated sensor feed, with AI-generated analysis and recommendations.',
     },
     {
         title: 'Career Connect Zambia (CCZ), personal project.',
         link: 'https://github.com/MS0C54073/CCZ',
         demo: 'https://shorturl.at/jLk8n',
+        description:
+            'A prototype job platform for the Zambian market. Create a profile once, apply to jobs in one click, and get tailored PDF resumes and skill-based job alerts. Built with Next.js, Firebase and Genkit.',
     },
     {
         title: 'Asset verification System',
         link: 'https://github.com/MS0C54073/AVEP-1.0',
+        description:
+            'A platform for verifying financial and physical assets such as vehicles, real estate and electronics, with a unified dashboard, police clearance details, client management for organizations and AI-generated financial summaries.',
     },
     {
         title: 'MULTI-VENDOR ECOMMERCE WEBSITE (FINAL YEAR PROJECT)',
         link: 'https://github.com/MS0C54073/Final-Year-Project',
+        description:
+            'My computer science final-year project, a multi-vendor e-commerce site built with Django with multilingual and multi-currency support.',
     },
     {
         title: 'TEXT FILES ARCHIVING PROGRAM (C++ Builder)',
         link: 'https://github.com/MS0C54073/TEXT-FILES-ARCHIVING-PROGRAM-Cplusplus-Builder',
+        description:
+            'A Windows desktop tool built in C++ Builder that compresses and restores text files using the Burrows–Wheeler transform, run-length encoding and Shannon–Fano coding, with a password option.',
     },
     {
         title: 'ToDoTasks',
         link: 'https://github.com/MS0C54073/TaskTicker',
+        description:
+            'A clean to-do list app built with Next.js and Tailwind CSS. Add, complete, filter and clear tasks, with an English/Russian interface.',
     },
     {
         title: 'PBX SUBSCRIBERS (Data structures and algorithms)',
         link: 'https://github.com/MS0C54073/QueueDatabaseCplusplus',
+        description:
+            'A C++ Builder coursework project for a data structures and algorithms course, managing telephone exchange (PBX) subscriber records with a queue.',
     },
     {
         title: 'STOCK PRICE PREDICTION',
         link: 'https://github.com/MS0C54073/Stocks-Price-Prediction-Python',
+        description:
+            'An LSTM model that predicts stock prices from historical data, paired with an interactive Plotly Dash dashboard for stock analysis.',
     },
     {
         title: 'STORE-LOCATOR',
         link: 'https://github.com/MS0C54073/store-locator',
+        description:
+            'A full-stack store locator built by following a codelab. It draws on a data feed of locations and helps users find the one nearest their starting point, using a Go backend.',
     },
 ];
 
