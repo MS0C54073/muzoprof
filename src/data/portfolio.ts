@@ -540,6 +540,11 @@ const rawCertificationGroups: CertificationGroup[] = [
         category: 'Cybersecurity',
         items: [
             {
+                label: 'CISA Certified Information Systems Auditor Specialization - Coursera',
+                url: 'https://www.coursera.org/account/accomplishments/specialization/certificate/M04L9QLPGYAU',
+                completed: '2026-11',
+            },
+            {
                 label: 'Cisco CCNA (200-301) Specialization - Coursera',
                 url: 'https://coursera.org/verify/specialization/3IP35A6BG3KL',
                 completed: '2026-07',
