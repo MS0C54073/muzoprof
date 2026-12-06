@@ -27,21 +27,12 @@ if (!firebaseConfig.apiKey) {
 }
 
 
-let app: FirebaseApp;
-let db: Firestore;
-let storage: FirebaseStorage;
-let auth: Auth;
+const app: FirebaseApp =
+  getApps().length === 0 ? initializeApp(firebaseConfig) : getApps()[0];
 
-if (getApps().length === 0) {
-  app = initializeApp(firebaseConfig);
-} else {
-  app = getApps()[0];
-}
-
-db = getFirestore(app);
-storage = getStorage(app);
-auth = getAuth(app);
-// Initialize Cloud Functions and get a reference to the service
+const db: Firestore = getFirestore(app);
+const storage: FirebaseStorage = getStorage(app);
+const auth: Auth = getAuth(app);
 const functions = getFunctions(app);
 
 export { app, db, storage, auth, functions };

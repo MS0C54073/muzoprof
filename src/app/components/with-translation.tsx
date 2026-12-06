@@ -1,21 +1,28 @@
+'use client';
 
 import React from 'react';
-import { useTranslated } from '@/app/translator';
+import { useTranslation } from 'react-i18next';
 
-// HOC for translating components
+/**
+ * HOC that translates string props via i18next using the string itself as the key.
+ * Non-string props are passed through unchanged.
+ */
 export function withTranslation<P extends object>(WrappedComponent: React.ComponentType<P>) {
-  return function WithTranslation(props: P) {
-    const translatedProps: { [key: string]: any } = {};
+  function WithTranslation(props: P) {
+    const { t } = useTranslation();
 
-    for (const key in props) {
-      if (typeof props[key] === 'string') {
-        translatedProps[key] = useTranslated(props[key]);
-      } else {
-        translatedProps[key] = props[key];
-      }
-    }
+    const translatedProps = Object.fromEntries(
+      Object.entries(props as Record<string, unknown>).map(([key, value]) => [
+        key,
+        typeof value === 'string' ? t(value) : value,
+      ])
+    ) as P;
 
-    return <WrappedComponent {...(translatedProps as P)} />;
-  };
+    return <WrappedComponent {...translatedProps} />;
+  }
+
+  const wrappedName = WrappedComponent.displayName || WrappedComponent.name || 'Component';
+  WithTranslation.displayName = `withTranslation(${wrappedName})`;
+
+  return WithTranslation;
 }
-

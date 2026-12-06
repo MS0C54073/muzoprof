@@ -190,6 +190,14 @@ const serviceConfig = {
 type ServiceId = keyof typeof serviceConfig.services;
 type SlaId = keyof typeof serviceConfig.slaTiers;
 type CurrencyId = keyof typeof serviceConfig.currencies;
+type LessonType = {
+  id: string;
+  name: string;
+  price: number;
+};
+type ServiceDefinition = (typeof serviceConfig.services)[ServiceId] & {
+  lessonTypes?: LessonType[];
+};
 
 export default function ItServiceCalculatorPage() {
   const { t } = useTranslation();
@@ -208,7 +216,7 @@ export default function ItServiceCalculatorPage() {
   const [selectedCurrency, setSelectedCurrency] = useState<CurrencyId>('USD');
   const [totalCost, setTotalCost] = useState({ subtotal: 0, vat: 0, total: 0 });
 
-  const currentService = serviceConfig.services[selectedService] as (typeof serviceConfig.services)[ServiceId] & { lessonTypes?: any[] };
+  const currentService = serviceConfig.services[selectedService] as ServiceDefinition;
   const currencyInfo = serviceConfig.currencies[selectedCurrency];
 
   const isLessonService = useMemo(() => 

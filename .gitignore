@@ -46,3 +46,8 @@ next-env.d.ts
 
 # Redundant workspace folder (prevents duplicate history in repo)
 workspace/
+
+# Large / empty local artifacts
+firebase-debug.log
+profile_b64.txt
+.modified

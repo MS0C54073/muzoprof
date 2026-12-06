@@ -230,7 +230,6 @@
   "My computer science final-year project, a multi-vendor e-commerce site built with Django with multilingual and multi-currency support.": "My computer science final-year project, a multi-vendor e-commerce site built with Django with multilingual and multi-currency support.",
   "A Windows desktop tool built in C++ Builder that compresses and restores text files using the Burrows–Wheeler transform, run-length encoding and Shannon–Fano coding, with a password option.": "A Windows desktop tool built in C++ Builder that compresses and restores text files using the Burrows–Wheeler transform, run-length encoding and Shannon–Fano coding, with a password option.",
   "A clean to-do list app built with Next.js and Tailwind CSS. Add, complete, filter and clear tasks, with an English/Russian interface.": "A clean to-do list app built with Next.js and Tailwind CSS. Add, complete, filter and clear tasks, with an English/Russian interface.",
-  "A C++ Builder coursework project for a data structures and algorithms course, managing telephone exchange (PBX) subscriber records with a queue.": "A C++ Builder coursework project for a data structures and algorithms course, managing telephone exchange (PBX) subscriber records with a queue.",
   "An LSTM model that predicts stock prices from historical data, paired with an interactive Plotly Dash dashboard for stock analysis.": "An LSTM model that predicts stock prices from historical data, paired with an interactive Plotly Dash dashboard for stock analysis.",
   "A full-stack store locator built by following a codelab. It draws on a data feed of locations and helps users find the one nearest their starting point, using a Go backend.": "A full-stack store locator built by following a codelab. It draws on a data feed of locations and helps users find the one nearest their starting point, using a Go backend.",
   "Jan 2025 – Jul 2025": "Jan 2025 – Jul 2025",
@@ -309,10 +308,12 @@
   "Databases": "Databases",
   "Tools": "Tools",
   "More": "More",
-  "AI & Machine Learning": "AI & Machine Learning",
   "Software Engineering": "Software Engineering",
   "Cloud & Data": "Cloud & Data",
   "Programming": "Programming",
   "Business & Entrepreneurship": "Business & Entrepreneurship",
-  "Taxation & Compliance": "Taxation & Compliance"
+  "Taxation & Compliance": "Taxation & Compliance",
+  "Online Resume & Portfolio (Django)": "Online Resume & Portfolio (Django)",
+  "2D Geometric Transformations (C++ Builder)": "2D Geometric Transformations (C++ Builder)",
+  "A C++ Builder coursework app for interactive 2D geometry: plot points, apply translation, scaling, rotation and reflection, and inspect transformation matrices.": "A C++ Builder coursework app for interactive 2D geometry: plot points, apply translation, scaling, rotation and reflection, and inspect transformation matrices."
 }

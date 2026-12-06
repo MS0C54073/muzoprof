@@ -1,22 +1,22 @@
-### Building and running your application
+# Docker
 
-When you're ready, start your application by running:
-`docker compose up --build`.
+This project includes a multi-stage `Dockerfile` and `compose.yaml` for local or hosted container runs.
 
-Your application will be available at http://localhost:3000.
+## Prerequisites
 
-### Deploying your application to the cloud
+- Docker and Docker Compose
+- A local `.env` file with Firebase, Genkit, and Resend values (see `.env.example`)
 
-First, build your image, e.g.: `docker build -t myapp .`.
-If your cloud uses a different CPU architecture than your development
-machine (e.g., you are on a Mac M1 and your cloud provider is amd64),
-you'll want to build the image for that platform, e.g.:
-`docker build --platform=linux/amd64 -t myapp .`.
+## Build and run
 
-Then, push it to your registry, e.g. `docker push myregistry.com/myapp`.
+```bash
+docker compose up --build
+```
 
-Consult Docker's [getting started](https://docs.docker.com/go/get-started-sharing/)
-docs for more detail on building and pushing.
+The app listens on port `3000`.
 
-### References
-* [Docker's Node.js guide](https://docs.docker.com/language/nodejs/)
+## Notes
+
+- The image uses `npm ci`, so `package-lock.json` must stay in sync with `package.json`.
+- Pass required environment variables through Compose or your host's secret store.
+- Do not bake API keys into the image.

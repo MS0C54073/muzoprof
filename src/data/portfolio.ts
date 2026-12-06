@@ -195,9 +195,9 @@ export const projects: Project[] = [
             'A spiking neural network built from scratch in PyTorch, exploring how neurons accumulate input, decay over time and fire past a threshold, trained with backpropagation in a Jupyter notebook.',
     },
     {
-        title: 'AI CV Generator & Resume Parser',
+        title: 'Online Resume & Portfolio (Django)',
         link: 'https://github.com/MS0C54073/Cv_Generator/tree/master/resume',
-        category: 'AI/ML',
+        category: 'Software Engineering',
         description:
             'A Django web app for publishing an online résumé and portfolio, with a profile and skill ratings, certificates, testimonials, blog posts, CV upload and a contact form.',
     },
@@ -262,10 +262,10 @@ export const projects: Project[] = [
             'A clean to-do list app built with Next.js and Tailwind CSS. Add, complete, filter and clear tasks, with an English/Russian interface.',
     },
     {
-        title: 'PBX SUBSCRIBERS (Data structures and algorithms)',
+        title: '2D Geometric Transformations (C++ Builder)',
         link: 'https://github.com/MS0C54073/QueueDatabaseCplusplus',
         description:
-            'A C++ Builder coursework project for a data structures and algorithms course, managing telephone exchange (PBX) subscriber records with a queue.',
+            'A C++ Builder coursework app for interactive 2D geometry: plot points, apply translation, scaling, rotation and reflection, and inspect transformation matrices.',
     },
     {
         title: 'STOCK PRICE PREDICTION',

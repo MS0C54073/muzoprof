@@ -1,6 +1,6 @@
 'use client';
 
-import { registerGsap, gsap, ScrollTrigger, MotionPathPlugin } from '@/lib/gsap/register-gsap';
+import { registerGsap, gsap, ScrollTrigger } from '@/lib/gsap/register-gsap';
 import { createDecodeTimeline, splitTextToChars } from '@/lib/gsap/text-decode';
 import { useLayoutEffect } from 'react';
 

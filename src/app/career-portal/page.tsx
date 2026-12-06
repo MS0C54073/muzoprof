@@ -13,7 +13,6 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/com
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { useToast } from '@/hooks/use-toast';
-import { cn } from '@/lib/utils';
 import { ArrowLeft, Loader2, UploadCloud, BrainCircuit, Linkedin, Github, Globe, Mail, Phone, Briefcase, GraduationCap, Code, Sparkles, AlertTriangle } from 'lucide-react';
 import { SocialIcons } from '@/components/social-icons';
 import { Badge } from '@/components/ui/badge';

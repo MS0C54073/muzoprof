@@ -54,7 +54,7 @@ Texts to translate:
 
   try {
     const response = await ai.generate({
-      model: 'googleai/gemini-1.5-flash',
+      model: 'googleai/gemini-flash-latest',
       prompt: promptText,
       output: {
         schema: TranslateBatchOutputSchema,

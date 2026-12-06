@@ -229,7 +229,6 @@
   "My computer science final-year project, a multi-vendor e-commerce site built with Django with multilingual and multi-currency support.": "Мой дипломный проект по информатике — мультивендорный интернет-магазин на Django с поддержкой нескольких языков и валют.",
   "A Windows desktop tool built in C++ Builder that compresses and restores text files using the Burrows–Wheeler transform, run-length encoding and Shannon–Fano coding, with a password option.": "Настольная программа для Windows на C++ Builder, которая сжимает и восстанавливает текстовые файлы с помощью преобразования Барроуза — Уилера, кодирования длин серий и кода Шеннона — Фано, с возможностью установки пароля.",
   "A clean to-do list app built with Next.js and Tailwind CSS. Add, complete, filter and clear tasks, with an English/Russian interface.": "Простое приложение-список дел на Next.js и Tailwind CSS. Добавляйте, выполняйте, фильтруйте и очищайте задачи; интерфейс на английском и русском.",
-  "A C++ Builder coursework project for a data structures and algorithms course, managing telephone exchange (PBX) subscriber records with a queue.": "Учебный проект на C++ Builder по курсу «Структуры данных и алгоритмы»: управление записями абонентов АТС с помощью очереди.",
   "An LSTM model that predicts stock prices from historical data, paired with an interactive Plotly Dash dashboard for stock analysis.": "Модель LSTM, прогнозирующая цены акций по историческим данным, с интерактивной панелью на Plotly Dash для анализа акций.",
   "A full-stack store locator built by following a codelab. It draws on a data feed of locations and helps users find the one nearest their starting point, using a Go backend.": "Полноценный локатор магазинов, созданный по учебному практикуму (codelab). Использует поток данных о точках и помогает найти ближайшую к пользователю; серверная часть написана на Go.",
   "Jan 2025 – Jul 2025": "Январь 2025 – Июль 2025",
@@ -306,13 +305,14 @@
   "Databases": "Базы данных",
   "Tools": "Инструменты",
   "More": "Ещё",
-  "Cybersecurity": "Кибербезопасность",
   "Cisco CCNA (200-301) Specialization - Coursera": "Cisco CCNA (200-301) Specialization — Coursera",
   "CISA Certified Information Systems Auditor Specialization - Coursera": "CISA Certified Information Systems Auditor Specialization — Coursera",
-  "AI & Machine Learning": "ИИ и машинное обучение",
   "Software Engineering": "Разработка ПО",
   "Cloud & Data": "Облако и данные",
   "Programming": "Программирование",
   "Business & Entrepreneurship": "Бизнес и предпринимательство",
-  "Taxation & Compliance": "Налогообложение и соответствие"
+  "Taxation & Compliance": "Налогообложение и соответствие",
+  "Online Resume & Portfolio (Django)": "Онлайн-резюме и портфолио (Django)",
+  "2D Geometric Transformations (C++ Builder)": "2D геометрические преобразования (C++ Builder)",
+  "A C++ Builder coursework app for interactive 2D geometry: plot points, apply translation, scaling, rotation and reflection, and inspect transformation matrices.": "Учебное приложение на C++ Builder для интерактивной 2D-геометрии: построение точек, перенос, масштабирование, поворот и отражение, а также просмотр матриц преобразования."
 }
