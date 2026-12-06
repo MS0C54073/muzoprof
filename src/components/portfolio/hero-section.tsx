@@ -91,7 +91,7 @@ export function HeroSection() {
             <TranslatedText text="MUSONDA SALIMU" />
           </h1>
           <p className="motion-reveal mt-3 text-lg font-medium text-muted-foreground md:text-xl">
-            <TranslatedText text="AI Software Engineer" />
+            <TranslatedText text="IT Specialist" />
           </p>
           <p className="motion-reveal mt-4 max-w-2xl text-base leading-relaxed text-muted-foreground md:text-lg">
             <TranslatedText text="Building practical AI-powered software, automation tools, and scalable web applications with TypeScript, Python, and cloud technologies." />
