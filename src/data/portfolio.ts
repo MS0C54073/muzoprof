@@ -302,22 +302,7 @@ export const featuredProjects = FEATURED_PROJECT_ORDER.map((title) => {
 
 export const professionalExperiences: CvExperience[] = [
     {
-        title: 'Wealth Management Consultant',
-        company: 'Prudential Life Assurance Zambia · Contract',
-        duration: 'Jun 2026 – Present',
-        location: 'Lusaka, Zambia · Hybrid',
-        details: [
-            "Identify clients' financial protection and wealth creation needs and provide tailored financial solutions",
-            'Build and maintain a strong network to generate leads, referrals, and grow a client portfolio',
-            'Conduct financial needs analyses and advise clients on suitable insurance and investment products',
-            'Develop long-term client relationships and serve as the primary point of contact for financial guidance',
-            'Grow client portfolios through relationship management and cross-selling of financial products',
-            'Educate clients on wealth protection, financial planning, and long-term financial security',
-        ],
-        tags: ['Family Wealth Management', 'Private Wealth Management'],
-    },
-    {
-        title: 'IT Support Volunteer & Technical Assistant',
+        title: 'IT Support & Technical Assistant',
         company: 'Embassy of the Republic of Zambia, Moscow',
         duration: 'Jan 2025 – Jul 2025',
         details: [
@@ -372,6 +357,22 @@ export const professionalExperiences: CvExperience[] = [
             'Maintained, secured, and optimised IT infrastructure and organisational websites',
             'Monitored system performance and resolved technical issues promptly',
             'Provided ICT support and user training, enhancing overall technical efficiency',
+        ],
+    },
+    {
+        title: 'Customer Care Assistant',
+        company: 'VITALITE Group · Contract',
+        duration: 'Aug 2021 – Apr 2022 · 9 months',
+        location: 'Lusaka, Zambia',
+        details: [
+            'Delivered professional, empathetic and customer-focused support, maintaining high standards of service excellence',
+            'Responded promptly to customer enquiries across multiple communication channels',
+            'Investigated, acknowledged and resolved customer complaints effectively',
+            'Maintained comprehensive product knowledge to provide accurate information and appropriate customer guidance',
+            'Processed customer orders, forms, applications and service requests',
+            'Maintained accurate records of customer interactions, transactions, feedback and complaints',
+            'Collaborated with colleagues to coordinate customer support activities and facilitate timely issue resolution',
+            'Contributed to positive customer experiences through effective communication, professionalism and problem-solving',
         ],
     },
     {
@@ -710,7 +711,7 @@ export const certificationEntries: string[] = sortByCompletedDesc(
 export const buildCvData = (): CvData => ({
     name: 'MUSONDA SALIMU',
     jobTitle:
-        'AI-enabled Software Engineer (TypeScript) | IT Specialist | Wealth Management Consultant | Tutor',
+        'AI-enabled Software Engineer (TypeScript) | IT Specialist | Tutor',
     email: 'musondasalim@gmail.com',
     phones: ['+260 966 882 901', '+260 979 287 496', '+260 977 288 260'],
     location: 'Lusaka, Zambia',
