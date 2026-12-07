@@ -1,21 +1,58 @@
-// src/lib/firebase.ts
 import { initializeApp, getApps, type FirebaseApp } from 'firebase/app';
 import { getFirestore, type Firestore } from 'firebase/firestore';
 import { getStorage, type FirebaseStorage } from 'firebase/storage';
 import { getAuth, type Auth } from 'firebase/auth';
 import { getFunctions, type Functions } from 'firebase/functions';
 
-const firebaseConfig = {
-  apiKey: process.env.NEXT_PUBLIC_FIREBASE_API_KEY,
-  authDomain: process.env.NEXT_PUBLIC_FIREBASE_AUTH_DOMAIN,
-  projectId: process.env.NEXT_PUBLIC_FIREBASE_PROJECT_ID,
-  storageBucket: process.env.NEXT_PUBLIC_FIREBASE_STORAGE_BUCKET,
-  messagingSenderId: process.env.NEXT_PUBLIC_FIREBASE_MESSAGING_SENDER_ID,
-  appId: process.env.NEXT_PUBLIC_FIREBASE_APP_ID,
-};
+/**
+ * Client-safe Firebase web config.
+ * NEXT_PUBLIC_* values are inlined at build time by Next.js, so they must also
+ * be present in the hosting provider's build environment (e.g. Netlify).
+ */
+const REQUIRED_FIREBASE_ENV = [
+  'NEXT_PUBLIC_FIREBASE_API_KEY',
+  'NEXT_PUBLIC_FIREBASE_AUTH_DOMAIN',
+  'NEXT_PUBLIC_FIREBASE_PROJECT_ID',
+  'NEXT_PUBLIC_FIREBASE_STORAGE_BUCKET',
+  'NEXT_PUBLIC_FIREBASE_MESSAGING_SENDER_ID',
+  'NEXT_PUBLIC_FIREBASE_APP_ID',
+] as const;
 
+type RequiredFirebaseEnv = (typeof REQUIRED_FIREBASE_ENV)[number];
+
+function readFirebaseEnv(): Record<RequiredFirebaseEnv, string | undefined> {
+  return {
+    NEXT_PUBLIC_FIREBASE_API_KEY: process.env.NEXT_PUBLIC_FIREBASE_API_KEY,
+    NEXT_PUBLIC_FIREBASE_AUTH_DOMAIN: process.env.NEXT_PUBLIC_FIREBASE_AUTH_DOMAIN,
+    NEXT_PUBLIC_FIREBASE_PROJECT_ID: process.env.NEXT_PUBLIC_FIREBASE_PROJECT_ID,
+    NEXT_PUBLIC_FIREBASE_STORAGE_BUCKET: process.env.NEXT_PUBLIC_FIREBASE_STORAGE_BUCKET,
+    NEXT_PUBLIC_FIREBASE_MESSAGING_SENDER_ID:
+      process.env.NEXT_PUBLIC_FIREBASE_MESSAGING_SENDER_ID,
+    NEXT_PUBLIC_FIREBASE_APP_ID: process.env.NEXT_PUBLIC_FIREBASE_APP_ID,
+  };
+}
+
+/** Returns the names of required Firebase env vars that are empty/missing. */
+export function getMissingFirebaseEnvVars(): RequiredFirebaseEnv[] {
+  const env = readFirebaseEnv();
+  return REQUIRED_FIREBASE_ENV.filter((key) => !env[key]?.trim());
+}
+
+/** True when all required Firebase web config values are present. */
 export function isFirebaseConfigured(): boolean {
-  return Boolean(firebaseConfig.apiKey && firebaseConfig.projectId);
+  return getMissingFirebaseEnvVars().length === 0;
+}
+
+export function getFirebaseConfigErrorMessage(): string {
+  const missing = getMissingFirebaseEnvVars();
+  if (missing.length === 0) {
+    return '';
+  }
+
+  return (
+    `Firebase is not configured. Missing: ${missing.join(', ')}. ` +
+    'Add these NEXT_PUBLIC_FIREBASE_* variables to your local .env and to your host build environment (Netlify → Site settings → Environment variables), then rebuild.'
+  );
 }
 
 type FirebaseServices = {
@@ -28,19 +65,30 @@ type FirebaseServices = {
 
 let services: FirebaseServices | null = null;
 
+/**
+ * Lazily create Firebase services on first use.
+ * Importing this module must never throw during `next build` / prerender.
+ */
 function getServices(): FirebaseServices {
   if (services) {
     return services;
   }
 
   if (!isFirebaseConfigured()) {
-    throw new Error(
-      'Firebase is not configured. Set NEXT_PUBLIC_FIREBASE_API_KEY and related NEXT_PUBLIC_FIREBASE_* variables in your environment (e.g. Netlify site env vars or .env).'
-    );
+    throw new Error(getFirebaseConfigErrorMessage());
   }
 
-  const app =
-    getApps().length === 0 ? initializeApp(firebaseConfig) : getApps()[0];
+  const env = readFirebaseEnv();
+  const firebaseConfig = {
+    apiKey: env.NEXT_PUBLIC_FIREBASE_API_KEY,
+    authDomain: env.NEXT_PUBLIC_FIREBASE_AUTH_DOMAIN,
+    projectId: env.NEXT_PUBLIC_FIREBASE_PROJECT_ID,
+    storageBucket: env.NEXT_PUBLIC_FIREBASE_STORAGE_BUCKET,
+    messagingSenderId: env.NEXT_PUBLIC_FIREBASE_MESSAGING_SENDER_ID,
+    appId: env.NEXT_PUBLIC_FIREBASE_APP_ID,
+  };
+
+  const app = getApps().length === 0 ? initializeApp(firebaseConfig) : getApps()[0];
 
   services = {
     app,
@@ -53,42 +101,27 @@ function getServices(): FirebaseServices {
   return services;
 }
 
-/**
- * Lazily initialized Firebase services.
- * Importing this module must not throw during Next.js build/prerender.
- * Accessing a service without env config throws only when the service is used.
- */
-export const app = new Proxy({} as FirebaseApp, {
-  get(_target, prop, receiver) {
-    const value = Reflect.get(getServices().app as object, prop, receiver);
-    return typeof value === 'function' ? value.bind(getServices().app) : value;
-  },
-});
+/** Real Firebase App instance (initialized on first call). */
+export function getFirebaseApp(): FirebaseApp {
+  return getServices().app;
+}
 
-export const db = new Proxy({} as Firestore, {
-  get(_target, prop, receiver) {
-    const value = Reflect.get(getServices().db as object, prop, receiver);
-    return typeof value === 'function' ? value.bind(getServices().db) : value;
-  },
-});
+/** Real Firestore instance for database reads/writes. */
+export function getDb(): Firestore {
+  return getServices().db;
+}
 
-export const storage = new Proxy({} as FirebaseStorage, {
-  get(_target, prop, receiver) {
-    const value = Reflect.get(getServices().storage as object, prop, receiver);
-    return typeof value === 'function' ? value.bind(getServices().storage) : value;
-  },
-});
+/** Real Firebase Storage instance for file uploads. */
+export function getFirebaseStorage(): FirebaseStorage {
+  return getServices().storage;
+}
 
-export const auth = new Proxy({} as Auth, {
-  get(_target, prop, receiver) {
-    const value = Reflect.get(getServices().auth as object, prop, receiver);
-    return typeof value === 'function' ? value.bind(getServices().auth) : value;
-  },
-});
+/** Real Firebase Auth instance. */
+export function getFirebaseAuth(): Auth {
+  return getServices().auth;
+}
 
-export const functions = new Proxy({} as Functions, {
-  get(_target, prop, receiver) {
-    const value = Reflect.get(getServices().functions as object, prop, receiver);
-    return typeof value === 'function' ? value.bind(getServices().functions) : value;
-  },
-});
+/** Real Firebase Functions instance. */
+export function getFirebaseFunctions(): Functions {
+  return getServices().functions;
+}

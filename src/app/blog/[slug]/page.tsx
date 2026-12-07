@@ -5,7 +5,11 @@ import { useState, useEffect } from 'react';
 import { useParams, notFound } from 'next/navigation';
 import Link from 'next/link';
 import Image from 'next/image';
-import { db, isFirebaseConfigured } from '@/lib/firebase';
+import {
+  getDb,
+  getFirebaseConfigErrorMessage,
+  isFirebaseConfigured,
+} from '@/lib/firebase';
 import { collection, getDocs, query, where, limit, Timestamp } from 'firebase/firestore';
 import type { FullDisplayBlogPost } from '@/lib/types';
 import { Button } from '@/components/ui/button';
@@ -39,11 +43,12 @@ export default function BlogPostPage() {
             setError(null);
             try {
                 if (!isFirebaseConfigured()) {
-                    setError('Blog data is unavailable because Firebase is not configured for this deployment.');
+                    setError(getFirebaseConfigErrorMessage());
                     return;
                 }
 
-                const postsCollection = collection(db, 'blog');
+                // Client-side fetch after hydration — Firestore data is not statically generated.
+                const postsCollection = collection(getDb(), 'blog');
                 const q = query(postsCollection, where('slug', '==', slug), limit(1));
                 const querySnapshot = await getDocs(q);
 
