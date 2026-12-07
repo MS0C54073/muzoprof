@@ -4,7 +4,11 @@
 import { useState, useEffect } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
-import { db } from '@/lib/firebase';
+import {
+  getDb,
+  getFirebaseConfigErrorMessage,
+  isFirebaseConfigured,
+} from '@/lib/firebase';
 import { collection, getDocs, orderBy, query, Timestamp } from 'firebase/firestore';
 import type { DisplayBlogPost } from '@/lib/types';
 import { Button } from '@/components/ui/button';
@@ -29,7 +33,13 @@ export default function BlogIndexPage() {
             setLoading(true);
             setError(null);
             try {
-                const postsCollection = collection(db, 'blog');
+                if (!isFirebaseConfigured()) {
+                    setError(getFirebaseConfigErrorMessage());
+                    return;
+                }
+
+                // Client-side fetch after hydration — Firestore data is not statically generated.
+                const postsCollection = collection(getDb(), 'blog');
                 const q = query(postsCollection, orderBy('publishedDate', 'desc'));
                 const querySnapshot = await getDocs(q);
 

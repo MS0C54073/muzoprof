@@ -1,7 +1,7 @@
 
 'use client';
 
-import { Github, Linkedin, Youtube } from 'lucide-react';
+import { Github, Youtube } from 'lucide-react';
 import { WhatsappIcon, TelegramIcon, CourseraIcon, TryHackMeIcon } from '@/components/icons';
 import {
   Tooltip,

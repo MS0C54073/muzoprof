@@ -31,9 +31,9 @@ const MY_PROFILE = {
             details: ["Evaluated AI-generated content", "Solved complex coding problems", "Developed test cases"]
         },
         {
-            title: "IT Support Volunteer & Technical Assistant",
+            title: "IT Support & Technical Assistant",
             company: "Embassy of the Republic of Zambia, Moscow",
-            duration: "May 2025 – Jul 2025",
+            duration: "Jan 2025 – Jul 2025",
             details: ["Maintained critical embassy IT infrastructure", "Provided proactive technical support"]
         }
     ]

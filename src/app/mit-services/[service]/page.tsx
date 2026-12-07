@@ -5,12 +5,17 @@ import Link from 'next/link';
 import { useParams, notFound } from 'next/navigation';
 import TranslatedText from '@/app/components/translated-text';
 import { Button } from '@/components/ui/button';
-import { ArrowLeft, BrainCircuit, Globe, Smartphone, Server, Network, Shield, Loader2, Check, Download, Calculator } from 'lucide-react';
+import { ArrowLeft, BrainCircuit, Globe, Smartphone, Server, Network, Shield, Loader2, Check, Calculator } from 'lucide-react';
 import Image from 'next/image';
 import { useForm, type SubmitHandler } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import * as z from 'zod';
-import { app, storage, db }from '@/lib/firebase';
+import {
+  getDb,
+  getFirebaseConfigErrorMessage,
+  getFirebaseStorage,
+  isFirebaseConfigured,
+} from '@/lib/firebase';
 import { ref, uploadBytes, getDownloadURL } from 'firebase/storage';
 import { collection, addDoc, serverTimestamp } from 'firebase/firestore';
 import { useToast } from '@/hooks/use-toast';
@@ -143,13 +148,20 @@ export default function ServiceDetailPage() {
   const onSubmit: SubmitHandler<OrderFormData> = async (data) => {
     setOrderStatus('submitting');
     try {
+        if (!isFirebaseConfigured()) {
+          throw new Error(getFirebaseConfigErrorMessage());
+        }
+
         const file = data.attachment?.[0];
         let attachmentUrl: string | null = null;
         let attachmentName: string | null = null;
 
         if (file) {
             attachmentName = file.name;
-            const storageRef = ref(storage, `orders/${Date.now()}_${attachmentName}`);
+            const storageRef = ref(
+              getFirebaseStorage(),
+              `orders/${Date.now()}_${attachmentName}`
+            );
             await uploadBytes(storageRef, file);
             attachmentUrl = await getDownloadURL(storageRef);
         }
@@ -165,7 +177,7 @@ export default function ServiceDetailPage() {
             attachmentUrl,
             timestamp: serverTimestamp(),
         };
-        await addDoc(collection(db, 'orders'), orderPayload);
+        await addDoc(collection(getDb(), 'orders'), orderPayload);
 
         // 2. Call API route to send email
         const emailPayload = {

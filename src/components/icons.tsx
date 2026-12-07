@@ -39,7 +39,7 @@ export function MuzoInTechLogo({ className, ...props }: React.HTMLAttributes<HTM
     >
       <div className="absolute inset-0 bg-accent/10 blur-2xl rounded-full opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
       <Image
-        src="https://lh3.googleusercontent.com/d/18Lfcl0Dlti3A_Tsi1BT6tXmrk7GGQ3Cr"
+        src="/images/muzointech-logo.png"
         alt="MuzoInTech Logo"
         width={128}
         height={128}

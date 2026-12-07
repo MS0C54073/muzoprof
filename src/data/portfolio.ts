@@ -139,6 +139,8 @@ export const projects: Project[] = [
         title: 'ai-chatBot using AI SDK by Vercel',
         link: 'https://github.com/MS0C54073/ai-chatBot_muzoGPT',
         category: 'AI/ML',
+        description:
+            'A ChatGPT-style chat app with conversation threads saved in SQLite, streaming responses, file uploads for context, and spreadsheet tools that read and edit Excel cells with confirmation before changes.',
         featured: true,
         techStack: ['Next.js', 'Vercel AI SDK', 'TypeScript'],
     },
@@ -182,70 +184,100 @@ export const projects: Project[] = [
         title: 'Machine Learning Disease Predictor',
         link: 'https://github.com/MS0C54073/MLDiseasepredictor',
         category: 'AI/ML',
+        description:
+            'A Flask web app that estimates the risk of seven conditions. Logistic regression models assess clinical data for breast cancer, diabetes, heart, liver and kidney disease, and CNNs detect malaria and pneumonia from images. For educational use only.',
     },
     {
         title: 'Spiking Neural Network (SNN) with PyTorch',
         link: 'https://github.com/MS0C54073/Spiking-Neural-Network-SNN-with-PyTorch',
         category: 'AI/ML',
+        description:
+            'A spiking neural network built from scratch in PyTorch, exploring how neurons accumulate input, decay over time and fire past a threshold, trained with backpropagation in a Jupyter notebook.',
     },
     {
-        title: 'AI CV Generator & Resume Parser',
+        title: 'Online Resume & Portfolio (Django)',
         link: 'https://github.com/MS0C54073/Cv_Generator/tree/master/resume',
-        category: 'AI/ML',
+        category: 'Software Engineering',
+        description:
+            'A Django web app for publishing an online résumé and portfolio, with a profile and skill ratings, certificates, testimonials, blog posts, CV upload and a contact form.',
     },
     {
         title: 'Detecting Fake News with Python',
         link: 'https://github.com/MS0C54073/Detecting-Fake-News',
         category: 'AI/ML',
+        description:
+            'A Python model that classifies political news as real or fake using TF-IDF text features and a Passive Aggressive classifier, reaching 92.8% accuracy.',
     },
     {
         title: 'Spotify Recommendation Model (ML)',
         link: 'https://github.com/MS0C54073/Spotify-Recommendation-model',
         category: 'AI/ML',
+        description:
+            'A music recommendation system built in Python with machine learning on a Spotify dataset, developed in a Jupyter notebook.',
     },
     {
         title: 'Personal/Portfolio Website',
         link: 'https://github.com/MS0C54073/muzoprof',
         demo: 'https://tinyurl.com/muzoslim',
+        description:
+            'This website, a bilingual (English/Russian) portfolio built with Next.js and Firebase, featuring a PDF CV generator, an IT service cost calculator, AI career tools and a blog.',
         featured: true,
         techStack: ['Next.js', 'TypeScript', 'Tailwind CSS'],
     },
     {
         title: 'AquaView Water Quality Monitoring System',
         link: 'https://github.com/MS0C54073/AquaAnalys',
+        description:
+            'A real-time dashboard for aquaculture water quality that tracks temperature, pH, turbidity, dissolved oxygen, lead and copper from a simulated sensor feed, with AI-generated analysis and recommendations.',
     },
     {
         title: 'Career Connect Zambia (CCZ), personal project.',
         link: 'https://github.com/MS0C54073/CCZ',
         demo: 'https://shorturl.at/jLk8n',
+        description:
+            'A prototype job platform for the Zambian market. Create a profile once, apply to jobs in one click, and get tailored PDF resumes and skill-based job alerts. Built with Next.js, Firebase and Genkit.',
     },
     {
         title: 'Asset verification System',
         link: 'https://github.com/MS0C54073/AVEP-1.0',
+        description:
+            'A platform for verifying financial and physical assets such as vehicles, real estate and electronics, with a unified dashboard, police clearance details, client management for organizations and AI-generated financial summaries.',
     },
     {
         title: 'MULTI-VENDOR ECOMMERCE WEBSITE (FINAL YEAR PROJECT)',
         link: 'https://github.com/MS0C54073/Final-Year-Project',
+        description:
+            'My computer science final-year project, a multi-vendor e-commerce site built with Django with multilingual and multi-currency support.',
     },
     {
         title: 'TEXT FILES ARCHIVING PROGRAM (C++ Builder)',
         link: 'https://github.com/MS0C54073/TEXT-FILES-ARCHIVING-PROGRAM-Cplusplus-Builder',
+        description:
+            'A Windows desktop tool built in C++ Builder that compresses and restores text files using the Burrows–Wheeler transform, run-length encoding and Shannon–Fano coding, with a password option.',
     },
     {
         title: 'ToDoTasks',
         link: 'https://github.com/MS0C54073/TaskTicker',
+        description:
+            'A clean to-do list app built with Next.js and Tailwind CSS. Add, complete, filter and clear tasks, with an English/Russian interface.',
     },
     {
-        title: 'PBX SUBSCRIBERS (Data structures and algorithms)',
+        title: '2D Geometric Transformations (C++ Builder)',
         link: 'https://github.com/MS0C54073/QueueDatabaseCplusplus',
+        description:
+            'A C++ Builder coursework app for interactive 2D geometry: plot points, apply translation, scaling, rotation and reflection, and inspect transformation matrices.',
     },
     {
         title: 'STOCK PRICE PREDICTION',
         link: 'https://github.com/MS0C54073/Stocks-Price-Prediction-Python',
+        description:
+            'An LSTM model that predicts stock prices from historical data, paired with an interactive Plotly Dash dashboard for stock analysis.',
     },
     {
         title: 'STORE-LOCATOR',
         link: 'https://github.com/MS0C54073/store-locator',
+        description:
+            'A full-stack store locator built by following a codelab. It draws on a data feed of locations and helps users find the one nearest their starting point, using a Go backend.',
     },
 ];
 
@@ -270,22 +302,7 @@ export const featuredProjects = FEATURED_PROJECT_ORDER.map((title) => {
 
 export const professionalExperiences: CvExperience[] = [
     {
-        title: 'Wealth Management Consultant',
-        company: 'Prudential Life Assurance Zambia · Contract',
-        duration: 'Jun 2026 – Present',
-        location: 'Lusaka, Zambia · Hybrid',
-        details: [
-            "Identify clients' financial protection and wealth creation needs and provide tailored financial solutions",
-            'Build and maintain a strong network to generate leads, referrals, and grow a client portfolio',
-            'Conduct financial needs analyses and advise clients on suitable insurance and investment products',
-            'Develop long-term client relationships and serve as the primary point of contact for financial guidance',
-            'Grow client portfolios through relationship management and cross-selling of financial products',
-            'Educate clients on wealth protection, financial planning, and long-term financial security',
-        ],
-        tags: ['Family Wealth Management', 'Private Wealth Management'],
-    },
-    {
-        title: 'IT Support Volunteer & Technical Assistant',
+        title: 'IT Support & Technical Assistant',
         company: 'Embassy of the Republic of Zambia, Moscow',
         duration: 'Jan 2025 – Jul 2025',
         details: [
@@ -340,6 +357,22 @@ export const professionalExperiences: CvExperience[] = [
             'Maintained, secured, and optimised IT infrastructure and organisational websites',
             'Monitored system performance and resolved technical issues promptly',
             'Provided ICT support and user training, enhancing overall technical efficiency',
+        ],
+    },
+    {
+        title: 'Customer Care Assistant',
+        company: 'VITALITE Group · Contract',
+        duration: 'Aug 2021 – Apr 2022 · 9 months',
+        location: 'Lusaka, Zambia',
+        details: [
+            'Delivered professional, empathetic and customer-focused support, maintaining high standards of service excellence',
+            'Responded promptly to customer enquiries across multiple communication channels',
+            'Investigated, acknowledged and resolved customer complaints effectively',
+            'Maintained comprehensive product knowledge to provide accurate information and appropriate customer guidance',
+            'Processed customer orders, forms, applications and service requests',
+            'Maintained accurate records of customer interactions, transactions, feedback and complaints',
+            'Collaborated with colleagues to coordinate customer support activities and facilitate timely issue resolution',
+            'Contributed to positive customer experiences through effective communication, professionalism and problem-solving',
         ],
     },
     {
@@ -678,7 +711,7 @@ export const certificationEntries: string[] = sortByCompletedDesc(
 export const buildCvData = (): CvData => ({
     name: 'MUSONDA SALIMU',
     jobTitle:
-        'AI-enabled Software Engineer (TypeScript) | IT Specialist | Wealth Management Consultant | Tutor',
+        'AI-enabled Software Engineer (TypeScript) | IT Specialist | Tutor',
     email: 'musondasalim@gmail.com',
     phones: ['+260 966 882 901', '+260 979 287 496', '+260 977 288 260'],
     location: 'Lusaka, Zambia',

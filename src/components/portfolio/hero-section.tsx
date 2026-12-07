@@ -11,8 +11,7 @@ import { useState } from 'react';
 
 const GITHUB_URL = 'https://github.com/MS0C54073';
 const LINKEDIN_URL = 'https://www.linkedin.com/in/musonda-salimu-a4a0b31b9/';
-const PROFILE_IMAGE_URL =
-  'https://drive.google.com/thumbnail?id=18haKNolQwC6XQxH3weaKMkvFEV_rBYc6&sz=w800';
+const PROFILE_IMAGE_URL = '/images/profile.jpg';
 
 function EdusaScholarBadge() {
   return (
@@ -92,7 +91,7 @@ export function HeroSection() {
             <TranslatedText text="MUSONDA SALIMU" />
           </h1>
           <p className="motion-reveal mt-3 text-lg font-medium text-muted-foreground md:text-xl">
-            <TranslatedText text="AI Software Engineer" />
+            <TranslatedText text="IT Specialist" />
           </p>
           <p className="motion-reveal mt-4 max-w-2xl text-base leading-relaxed text-muted-foreground md:text-lg">
             <TranslatedText text="Building practical AI-powered software, automation tools, and scalable web applications with TypeScript, Python, and cloud technologies." />
