@@ -5,7 +5,7 @@ import { useState, useEffect } from 'react';
 import { useParams, notFound } from 'next/navigation';
 import Link from 'next/link';
 import Image from 'next/image';
-import { db } from '@/lib/firebase';
+import { db, isFirebaseConfigured } from '@/lib/firebase';
 import { collection, getDocs, query, where, limit, Timestamp } from 'firebase/firestore';
 import type { FullDisplayBlogPost } from '@/lib/types';
 import { Button } from '@/components/ui/button';
@@ -38,6 +38,11 @@ export default function BlogPostPage() {
             setLoading(true);
             setError(null);
             try {
+                if (!isFirebaseConfigured()) {
+                    setError('Blog data is unavailable because Firebase is not configured for this deployment.');
+                    return;
+                }
+
                 const postsCollection = collection(db, 'blog');
                 const q = query(postsCollection, where('slug', '==', slug), limit(1));
                 const querySnapshot = await getDocs(q);

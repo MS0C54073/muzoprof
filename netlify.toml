@@ -1,0 +1,22 @@
+[build]
+  command = "npm run build"
+
+[build.environment]
+  NEXT_TELEMETRY_DISABLED = "1"
+  NODE_VERSION = "22"
+
+[[plugins]]
+  package = "@netlify/plugin-nextjs"
+
+# Required for blog, tutoring requests, and MIT service orders.
+# Set these in Netlify: Site settings → Environment variables
+# (they must be available at build time for NEXT_PUBLIC_* values).
+#
+# NEXT_PUBLIC_FIREBASE_API_KEY
+# NEXT_PUBLIC_FIREBASE_AUTH_DOMAIN
+# NEXT_PUBLIC_FIREBASE_PROJECT_ID
+# NEXT_PUBLIC_FIREBASE_STORAGE_BUCKET
+# NEXT_PUBLIC_FIREBASE_MESSAGING_SENDER_ID
+# NEXT_PUBLIC_FIREBASE_APP_ID
+# GOOGLE_GENAI_API_KEY
+# RESEND_API_KEY
